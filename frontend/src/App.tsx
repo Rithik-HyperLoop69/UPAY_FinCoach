@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Analytics } from '@vercel/analytics/react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { LandingPage } from './pages/LandingPage';
 import { LoginPage } from './pages/LoginPage';
@@ -84,6 +85,7 @@ export default function App() {
           </PageTransitionProvider>
         </BrowserRouter>
       </AuthProvider>
+      <Analytics />
     </QueryClientProvider>
   );
 }
